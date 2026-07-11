@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Group Pushkar | Education, Knowledge & Beauty</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        darker: '#000000',
+                        glass: 'rgba(255, 255, 255, 0.03)',
+                        glassBorder: 'rgba(255, 255, 255, 0.08)',
+                        brand: {
+                            gold: '#FFD700',
+                            orange: '#ea580c',
+                            blue: '#2563eb',
+                            pink: '#ec4899',
+                        }
+                    },
+                    animation: {
+                        'aurora': 'aurora 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        :root { --cursor-size: 20px; }
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Lenis */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed; top: 0; left: 0; width: var(--cursor-size); height: var(--cursor-size);
+            background: #ffffff; border-radius: 50%; pointer-events: none; z-index: 9999;
+            mix-blend-mode: difference; transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background 0.3s;
+        }
+        .cursor.hovering { width: 60px; height: 60px; background: rgba(255, 255, 255, 0.2); border: 1px solid white; backdrop-filter: blur(2px); mix-blend-mode: normal; }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover { transform: translateY(-8px); border-color: rgba(255, 255, 255, 0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.2); }
+
+        /* Magnetic Buttons */
+        .magnetic-btn { display: inline-flex; align-items: center; justify-content: center; position: relative; overflow: hidden; transition: color 0.3s ease; z-index: 1; }
+        .magnetic-btn::before { content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: 100%; background: var(--btn-hover-color, #ffffff); transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1); z-index: -1; }
+        .magnetic-btn:hover::before { transform: translateY(-100%); }
+        .magnetic-btn:hover { color: #000000; }
+
+        /* Aurora BG */
+        .aurora-bg { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1; overflow: hidden; background: #050505; }
+        .aurora-blob { position: absolute; filter: blur(100px); opacity: 0.5; border-radius: 50%; animation: aurora 20s infinite alternate; }
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: rgba(37, 99, 235, 0.3); }
+        .blob-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: rgba(234, 88, 12, 0.2); animation-delay: -5s; }
+        .blob-3 { top: 40%; left: 30%; width: 40vw; height: 40vw; background: rgba(236, 72, 153, 0.2); animation-delay: -10s; }
+
+        @keyframes aurora {
+            0%, 100% { transform: scale(1) translate(0px, 0px); }
+            33% { transform: scale(1.2) translate(30px, -50px); }
+            66% { transform: scale(0.8) translate(-20px, 40px); }
+        }
+
+        /* Loader */
+        #loader { position: fixed; inset: 0; background: #000; z-index: 10000; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+        .loader-text { font-size: 3rem; font-weight: 900; background: linear-gradient(to right, #fff, #666); -webkit-background-clip: text; -webkit-text-fill-color: transparent; opacity: 0; }
+        .progress-bar { width: 200px; height: 2px; background: rgba(255,255,255,0.1); margin-top: 20px; position: relative; overflow: hidden; }
+        .progress { position: absolute; top: 0; left: 0; height: 100%; background: #fff; width: 0%; }
+
+        /* SPA Views */
+        .page-view { display: none; opacity: 0; }
+        .page-view.active { display: block; opacity: 1; }
+
+        /* Hide Scrollbar for Mobile Nav */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Forms */
+        input, select { background: rgba(255,255,255,0.05) !important; border: 1px solid rgba(255,255,255,0.1) !important; color: white !important; }
+        input:focus, select:focus { border-color: #ea580c !important; outline: none; }
+        select option { background: #111; color: #fff; }
+        select optgroup { background: #222; color: #ea580c; font-weight: bold; }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-orange selection:text-white">
+
+    <div class="cursor hidden md:block"></div>
+
+    <div class="aurora-bg">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
+    </div>
+
+    <div id="loader">
+        <div class="loader-text tracking-tighter">RAHUL GROUP</div>
+        <div class="progress-bar"><div class="progress"></div></div>
+    </div>
+
+    <header class="fixed w-full top-0 z-[100] transition-all duration-300 py-3" id="navbar">
+        <div class="container mx-auto px-2 md:px-4 lg:px-8">
+            <div class="glass-panel rounded-xl md:rounded-full px-3 md:px-6 py-2 md:py-3 flex flex-wrap md:flex-nowrap justify-between items-center gap-3 md:gap-0 shadow-lg border border-white/10 bg-dark/90 backdrop-blur-xl">
+                
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2 md:gap-3 cursor-hover shrink-0 order-1">
+                    <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-gradient-to-tr from-brand-orange to-purple-600 flex items-center justify-center text-white font-bold text-sm md:text-xl shadow-lg border border-white/20">RG</div>
+                    <div>
+                        <h1 class="text-sm md:text-lg font-bold text-white leading-tight tracking-tight">Rahul Group<br><span class="text-gray-400 text-[8px] md:text-[10px] uppercase tracking-widest">Pushkar</span></h1>
+                    </div>
+                </a>
+                
+                <!-- Persistent Nav Buttons (Row 2 on Mobile, Centered on Desktop) -->
+                <nav class="flex w-full md:w-auto gap-2 items-center text-[11px] md:text-sm font-medium text-gray-300 justify-center order-3 md:order-2">
+                    <a href="#home" class="hover:text-white transition cursor-hover font-semibold hidden lg:block mr-2">Home</a>
+                    <a href="#academy" class="flex-1 md:flex-none flex items-center justify-center gap-1 md:gap-2 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-400 px-2 md:px-4 py-2 rounded-full transition-all duration-300 cursor-hover shadow-[0_0_10px_rgba(59,130,246,0.1)] hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] hover:-translate-y-0.5 whitespace-nowrap">
+                        <i class="fa-solid fa-laptop-code"></i> Academy
+                    </a>
+                    <a href="#library" class="flex-1 md:flex-none flex items-center justify-center gap-1 md:gap-2 bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/30 text-yellow-400 px-2 md:px-4 py-2 rounded-full transition-all duration-300 cursor-hover shadow-[0_0_10px_rgba(255,215,0,0.1)] hover:shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:-translate-y-0.5 whitespace-nowrap">
+                        <i class="fa-solid fa-book-open-reader"></i> Library
+                    </a>
+                    <a href="#beauty" class="flex-1 md:flex-none flex items-center justify-center gap-1 md:gap-2 bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/30 text-pink-400 px-2 md:px-4 py-2 rounded-full transition-all duration-300 cursor-hover shadow-[0_0_10px_rgba(236,72,153,0.1)] hover:shadow-[0_0_15px_rgba(236,72,153,0.3)] hover:-translate-y-0.5 whitespace-nowrap">
+                        <i class="fa-solid fa-spa"></i> Beauty
+                    </a>
+                </nav>
+
+                <!-- Contact Button -->
+                <div class="flex items-center gap-4 shrink-0 order-2 md:order-3">
+                    <a href="#contact" class="magnetic-btn border border-white/20 rounded-full px-3 md:px-6 py-1.5 md:py-2 text-xs md:text-sm font-semibold hover:border-transparent cursor-hover" style="--btn-hover-color: #fff;">
+                        <span class="hidden md:inline">Get in Touch</span>
+                        <span class="md:hidden">Contact</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="app" class="pt-[140px] md:pt-[100px] pb-10">
+
+        <!-- ========================================== -->
+        <!-- VIEW 1: HOME (LANDING PAGE) -->
+        <!-- ========================================== -->
+        <section id="view-home" class="page-view active pb-12">
+            <div class="container mx-auto px-4 relative z-10 py-4 md:py-8">
+                <div class="text-center max-w-5xl mx-auto mb-12 md:mb-16">
+                    <div class="inline-block glass-panel px-6 py-2 rounded-full text-xs md:text-sm font-semibold mb-8 text-gray-300 border border-white/10 gs-reveal">
+                        <span class="text-brand-orange mr-2">✦</span> One Destination for Education, Knowledge & Beauty
+                    </div>
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight tracking-tighter gs-reveal">
+                        WELCOME TO <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-yellow-400 to-pink-500 filter drop-shadow-lg">
+                            Rahul Group Pushkar
+                        </span>
+                    </h1>
+                    <p class="text-lg md:text-2xl text-gray-400 font-light max-w-3xl mx-auto gs-reveal">
+                        Empowering futures through advanced technology, quiet spaces for deep learning, and professional beauty education.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto gs-stagger">
+                    <!-- Card 1: Academy -->
+                    <a href="#academy" class="group glass-card rounded-3xl p-1 cursor-hover relative overflow-hidden block">
+                        <div class="absolute inset-0 bg-gradient-to-b from-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 z-0"></div>
+                        <div class="bg-dark/80 backdrop-blur-xl rounded-[22px] p-8 h-full relative z-10 border border-white/5 group-hover:border-blue-500/50 transition-colors flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-8">
+                                    <img src="rahulacademylogo.jpeg" alt="Rahul Academy" class="w-16 h-16 rounded-full border-2 border-blue-500/50 object-cover bg-white">
+                                    <div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                                        <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-1 text-white group-hover:text-blue-400 transition-colors">Rahul Academy</h3>
+                                <p class="text-blue-300/80 text-xs mb-4 uppercase tracking-wider font-semibold">Computer Center Pushkar</p>
+                                <p class="text-gray-400 text-sm leading-relaxed mb-6">Master coding, AI, accounting, and digital skills with 100% practical training and expert faculty.</p>
+                            </div>
+                            <div class="w-full h-40 rounded-xl overflow-hidden relative mt-auto">
+                                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Tech" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Card 2: Library -->
+                    <a href="#library" class="group glass-card rounded-3xl p-1 cursor-hover relative overflow-hidden block">
+                        <div class="absolute inset-0 bg-gradient-to-b from-brand-gold/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 z-0"></div>
+                        <div class="bg-dark/80 backdrop-blur-xl rounded-[22px] p-8 h-full relative z-10 border border-white/5 group-hover:border-yellow-500/50 transition-colors flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-8">
+                                    <img src="vivekanandlibrarylogo.jpeg" alt="Vivekanand Library" class="w-16 h-16 rounded-full border-2 border-yellow-500/50 object-cover bg-white">
+                                    <div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center group-hover:bg-yellow-500 group-hover:text-dark transition-colors">
+                                        <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-1 text-white group-hover:text-yellow-400 transition-colors">Vivekanand Library</h3>
+                                <p class="text-yellow-300/80 text-xs mb-4 uppercase tracking-wider font-semibold">Premium Study Space</p>
+                                <p class="text-gray-400 text-sm leading-relaxed mb-6">A premium, silent study space equipped with AC, high-speed WiFi, personal lockers, and comfortable seating.</p>
+                            </div>
+                            <div class="w-full h-40 rounded-xl overflow-hidden relative mt-auto">
+                                <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=600&q=80" alt="Library" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Card 3: Beauty Academy -->
+                    <a href="#beauty" class="group glass-card rounded-3xl p-1 cursor-hover relative overflow-hidden block">
+                        <div class="absolute inset-0 bg-gradient-to-b from-pink-500/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 z-0"></div>
+                        <div class="bg-dark/80 backdrop-blur-xl rounded-[22px] p-8 h-full relative z-10 border border-white/5 group-hover:border-pink-500/50 transition-colors flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-8">
+                                    <img src="anjalythebeautyacademylogo.jpeg" alt="Anjali Beauty Academy" class="w-16 h-16 rounded-full border-2 border-pink-500/50 object-cover bg-white">
+                                    <div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center group-hover:bg-pink-500 group-hover:text-white transition-colors">
+                                        <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-1 text-white group-hover:text-pink-400 transition-colors">Anjali Academy</h3>
+                                <p class="text-pink-300/80 text-xs mb-4 uppercase tracking-wider font-semibold">The Beauty Academy</p>
+                                <p class="text-gray-400 text-sm leading-relaxed mb-6">Professional makeup, hair styling, skin care, and bridal artistry taught by industry experts in a luxury salon environment.</p>
+                            </div>
+                            <div class="w-full h-40 rounded-xl overflow-hidden relative mt-auto">
+                                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80" alt="Beauty" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 2: RAHUL ACADEMY (COMPUTER CENTER) -->
+        <!-- ========================================== -->
+        <section id="view-academy" class="page-view relative pb-12">
+            <!-- Hero -->
+            <div class="relative overflow-hidden py-12 md:py-16 rounded-b-[40px] border-b border-blue-500/20">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=80" alt="Tech Learning" class="w-full h-full object-cover opacity-20">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/80 to-transparent"></div>
+                </div>
+                <div class="container mx-auto px-4 relative z-10 text-center flex flex-col items-center">
+                    <img src="rahulacademylogo.jpeg" alt="Logo" class="w-24 h-24 rounded-full border-4 border-blue-500 bg-white mb-6 shadow-[0_0_30px_rgba(59,130,246,0.5)]">
+                    <h2 class="text-4xl md:text-6xl lg:text-7xl font-black mb-4 leading-tight text-white">Rahul Academy<br><span class="text-blue-500">Computer Center</span></h2>
+                    <p class="text-lg md:text-2xl text-gray-300 mb-8 font-light max-w-2xl mx-auto">"अपने करियर को दें नई उड़ान, एडवांस कंप्यूटर स्किल्स के साथ!"</p>
+                    <div class="glass-panel inline-block p-4 rounded-2xl border-l-4 border-orange-500">
+                        <p class="text-base md:text-lg font-bold text-white">🔥 मेगा ऑफर: कोई भी 1 कोर्स करें, और उसके साथ <span class="text-brand-orange">2 कोर्स (AI & Graphic Design)</span> बिल्कुल फ्री पाएं!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="py-12 md:py-16">
+                <div class="container mx-auto px-4">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-5xl mx-auto text-center">
+                        <div class="glass-panel p-6 rounded-3xl hover:-translate-y-2 transition duration-300 border-t border-blue-500/30 cursor-hover">
+                            <i class="fa-solid fa-chalkboard-user text-3xl md:text-4xl text-blue-500 mb-3 md:mb-4"></i>
+                            <h4 class="font-bold text-gray-200 text-sm md:text-base">Expert Faculty</h4>
+                        </div>
+                        <div class="glass-panel p-6 rounded-3xl hover:-translate-y-2 transition duration-300 border-t border-brand-orange/30 cursor-hover">
+                            <i class="fa-solid fa-laptop-code text-3xl md:text-4xl text-brand-orange mb-3 md:mb-4"></i>
+                            <h4 class="font-bold text-gray-200 text-sm md:text-base">100% Practical</h4>
+                        </div>
+                        <div class="glass-panel p-6 rounded-3xl hover:-translate-y-2 transition duration-300 border-t border-green-500/30 cursor-hover">
+                            <i class="fa-solid fa-user-tie text-3xl md:text-4xl text-green-500 mb-3 md:mb-4"></i>
+                            <h4 class="font-bold text-gray-200 text-sm md:text-base">Job Guidance</h4>
+                        </div>
+                        <div class="glass-panel p-6 rounded-3xl hover:-translate-y-2 transition duration-300 border-t border-purple-500/30 cursor-hover">
+                            <i class="fa-solid fa-headset text-3xl md:text-4xl text-purple-500 mb-3 md:mb-4"></i>
+                            <h4 class="font-bold text-gray-200 text-sm md:text-base">24X7 Support</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete Courses List -->
+            <div class="py-12 bg-white/5 backdrop-blur-sm border-y border-white/10">
+                <div class="container mx-auto px-4 max-w-6xl">
+                    <div class="text-center mb-12">
+                        <h3 class="text-3xl md:text-4xl font-bold mb-4">Trending Courses</h3>
+                        <p class="text-gray-400">Click on any course to get direct information via WhatsApp.</p>
+                    </div>
+
+                    <!-- Govt Scheme -->
+                    <div class="mb-10 glass-panel rounded-3xl overflow-hidden border border-pink-500/30 hover:border-pink-500/60 transition duration-300">
+                        <div class="flex flex-col lg:flex-row">
+                            <div class="lg:w-1/3 relative h-56 lg:h-auto">
+                                <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=600&q=80" alt="Govt Scheme" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-pink-600/30 mix-blend-multiply"></div>
+                            </div>
+                            <div class="lg:w-2/3 p-6 md:p-8">
+                                <h4 class="text-xl md:text-2xl font-bold text-pink-400 mb-6 flex items-center"><i class="fa-solid fa-person-dress mr-3"></i> सरकारी योजना (Govt. Scheme)</h4>
+                                <div onclick="inquireCourse('राजस्थान सरकार महिलाओं के लिए निःशुल्क Free Computer Course')" class="glass-card p-6 rounded-2xl border-l-4 border-pink-500 cursor-pointer relative overflow-hidden group">
+                                    <div class="absolute top-0 right-0 bg-pink-500 text-white text-xs font-bold px-4 py-1.5 rounded-bl-xl">100% FREE</div>
+                                    <h5 class="text-lg md:text-xl font-bold text-white mb-2">महिलाओं के लिए निःशुल्क कोर्स</h5>
+                                    <p class="text-gray-400 mb-4 text-sm">महिलाओं/बालिकाओं के लिए फ्री RS-CIT / RS-CFA</p>
+                                    <span class="text-pink-400 text-sm font-bold flex items-center gap-2 group-hover:translate-x-2 transition-transform"><i class="fa-brands fa-whatsapp text-green-500 text-lg"></i> आवेदन करें &rarr;</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core IT -->
+                    <div class="mb-10 glass-panel rounded-3xl overflow-hidden border border-blue-500/30 hover:border-blue-500/60 transition duration-300">
+                        <div class="flex flex-col lg:flex-row-reverse">
+                            <div class="lg:w-1/3 relative h-56 lg:h-auto">
+                                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" alt="Core IT" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-blue-600/30 mix-blend-multiply"></div>
+                            </div>
+                            <div class="lg:w-2/3 p-6 md:p-8">
+                                <h4 class="text-xl md:text-2xl font-bold text-blue-400 mb-6 flex items-center"><i class="fa-solid fa-laptop-code mr-3"></i> Core IT & Digital Literacy</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div onclick="inquireCourse('RS-CIT')" class="glass-card p-5 rounded-2xl border-l-4 border-blue-500 cursor-pointer group">
+                                        <h5 class="font-bold text-white mb-1">RS-CIT</h5>
+                                        <p class="text-gray-400 text-xs mb-3">सरकारी नौकरी के लिए अनिवार्य सर्टिफिकेट।</p>
+                                        <span class="text-blue-400 text-xs font-bold flex items-center gap-2 group-hover:translate-x-2 transition"><i class="fa-brands fa-whatsapp text-green-500"></i> जानकारी लें &rarr;</span>
+                                    </div>
+                                    <div onclick="inquireCourse('RS-CIT-AI')" class="glass-card p-5 rounded-2xl border-l-4 border-blue-500 cursor-pointer group">
+                                        <h5 class="font-bold text-white mb-1">RS-CIT-AI</h5>
+                                        <p class="text-gray-400 text-xs mb-3">AI टूल्स के साथ एडवांस डिजिटल साक्षरता।</p>
+                                        <span class="text-blue-400 text-xs font-bold flex items-center gap-2 group-hover:translate-x-2 transition"><i class="fa-brands fa-whatsapp text-green-500"></i> जानकारी लें &rarr;</span>
+                                    </div>
+                                    <div onclick="inquireCourse('RCDTP')" class="glass-card p-5 rounded-2xl border-l-4 border-blue-500 cursor-pointer group">
+                                        <h5 class="font-bold text-white mb-1">RCDTP</h5>
+                                        <p class="text-gray-400 text-xs mb-3">Desktop Publishing (CorelDraw, Photoshop).</p>
+                                        <span class="text-blue-400 text-xs font-bold flex items-center gap-2 group-hover:translate-x-2 transition"><i class="fa-brands fa-whatsapp text-green-500"></i> जानकारी लें &rarr;</span>
+                                    </div>
+                                    <div onclick="inquireCourse('RC-MOS')" class="glass-card p-5 rounded-2xl border-l-4 border-blue-500 cursor-pointer group">
+                                        <h5 class="font-bold text-white mb-1">RC-MOS</h5>
+                                        <p class="text-gray-400 text-xs mb-3">MS Office Specialist (Word, Excel, PPT).</p>
+                                        <span class="text-blue-400 text-xs font-bold flex items-center gap-2 group-hover:translate-x-2 transition"><i class="fa-brands fa-whatsapp text-green-500"></i> जानकारी लें &rarr;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Finance & Advanced Skills -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="glass-panel rounded-3xl overflow-hidden border border-green-500/30 hover:border-green-500/60 transition duration-300 flex flex-col">
+                            <div class="h-48 relative w-full">
+                                <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80" alt="Finance" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-green-600/30 mix-blend-multiply"></div>
+                            </div>
+                            <div class="p-6 md:p-8 flex-1">
+                                <h4 class="text-xl md:text-2xl font-bold text-green-400 mb-6 flex items-center"><i class="fa-solid fa-chart-pie mr-3"></i> Finance & Accounting</h4>
+                                <div class="space-y-4">
+                                    <div onclick="inquireCourse('Tally Prime')" class="glass-card p-5 rounded-2xl border-l-4 border-green-500 cursor-pointer group">
+                                        <h5 class="font-bold text-white mb-1">Tally Prime</h5>
+                                        <p class="text-gray-400 text-xs mb-2">Essential & Pro Industry-standard Accounting.</p>
+                                        <span class="text-green-400 text-xs font-bold flex items-center gap-2 group-hover:translate-x-2 transition"><i class="fa-brands fa-whatsapp"></i> जानकारी लें &rarr;</span>
+                                    </div>
+                                    <div onclick="inquireCourse('RS-CFA')" class="glass-card p-5 rounded-2xl border-l-4 border-green-500 cursor-pointer group">
+                                        <h5 class="font-bold text-white mb-1">RS-CFA</h5>
+                                        <p class="text-gray-400 text-xs mb-2">Financial Accounting (Basic Accounting & Tally).</p>
+                                        <span class="text-green-400 text-xs font-bold flex items-center gap-2 group-hover:translate-x-2 transition"><i class="fa-brands fa-whatsapp"></i> जानकारी लें &rarr;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-panel rounded-3xl overflow-hidden border border-purple-500/30 hover:border-purple-500/60 transition duration-300 flex flex-col">
+                            <div class="h-48 relative w-full">
+                                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" alt="Advanced" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-purple-600/30 mix-blend-multiply"></div>
+                            </div>
+                            <div class="p-6 md:p-8 flex-1">
+                                <h4 class="text-xl md:text-2xl font-bold text-purple-400 mb-6 flex items-center"><i class="fa-solid fa-palette mr-3"></i> Vocational & Advanced Skills</h4>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div onclick="inquireCourse('Advance Excel / AI')" class="glass-card p-4 rounded-2xl border-l-4 border-purple-500 cursor-pointer group">
+                                        <h5 class="font-bold text-white text-sm">Advance Excel / AI</h5>
+                                    </div>
+                                    <div onclick="inquireCourse('AI Prompt Engineering')" class="glass-card p-4 rounded-2xl border-l-4 border-purple-500 cursor-pointer group">
+                                        <h5 class="font-bold text-white text-sm">AI Prompt Engineering</h5>
+                                    </div>
+                                    <div onclick="inquireCourse('Digital Marketing')" class="glass-card p-4 rounded-2xl border-l-4 border-purple-500 cursor-pointer group">
+                                        <h5 class="font-bold text-white text-sm">Digital Marketing</h5>
+                                    </div>
+                                    <div onclick="inquireCourse('Graphic & Web Designing')" class="glass-card p-4 rounded-2xl border-l-4 border-purple-500 cursor-pointer group">
+                                        <h5 class="font-bold text-white text-sm">Graphic & Web Design</h5>
+                                    </div>
+                                    <div onclick="inquireCourse('RS-CEE')" class="glass-card p-4 rounded-2xl border-l-4 border-purple-500 cursor-pointer group col-span-2">
+                                        <h5 class="font-bold text-white text-sm mb-1">RS-CEE (Spoken English)</h5>
+                                        <p class="text-gray-400 text-xs">Employability & Personality Dev.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Premium Admission Form -->
+            <div class="py-16 md:py-24 relative" id="admission-form-section">
+                <div class="container mx-auto px-4 max-w-4xl relative z-10">
+                    <div class="glass-panel p-8 md:p-14 rounded-[40px] shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-orange rounded-full filter blur-[100px] opacity-20"></div>
+                        
+                        <div class="text-center mb-10 relative z-10">
+                            <h3 class="text-3xl md:text-5xl font-black mb-4">एडमिशन शुरू हो चुके हैं!</h3>
+                            <p class="text-gray-400">कोर्स की फीस, सिलेबस और मेगा ऑफर्स की पूरी जानकारी के लिए फॉर्म भरें।</p>
+                        </div>
+                        
+                        <form id="admissionForm" class="relative z-10" onsubmit="submitForm(event)">
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-gray-300">पूरा नाम (Full Name)</label>
+                                    <input type="text" id="name" name="Name" required class="w-full px-5 py-4 rounded-2xl text-white backdrop-blur-md border border-white/20">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-gray-300">मोबाइल नंबर (Mobile Number)</label>
+                                    <input type="tel" id="mobile" name="Mobile" required pattern="[0-9]{10}" placeholder="10 Digit Number" class="w-full px-5 py-4 rounded-2xl text-white backdrop-blur-md border border-white/20">
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-semibold mb-2 text-gray-300">पता (Address / Location)</label>
+                                <input type="text" id="address" name="Address" required class="w-full px-5 py-4 rounded-2xl text-white backdrop-blur-md border border-white/20">
+                            </div>
+                            <div class="mb-10">
+                                <label class="block text-sm font-semibold mb-2 text-gray-300">कोर्स चुनें (Select Course)</label>
+                                <select id="course" name="Course" required class="w-full px-5 py-4 rounded-2xl text-white backdrop-blur-md border border-white/20 appearance-none">
+                                    <option value="">-- कृपया चुनें --</option>
+                                    <optgroup label="👩‍🎓 Government Free Scheme">
+                                        <option value="Women Free Computer Course">राजस्थान सरकार - महिलाओं के लिए 100% Free Course</option>
+                                    </optgroup>
+                                    <optgroup label="🔥 Mega Offers">
+                                        <option value="RS-CIT (Mega Offer)">RS-CIT + 2 Free Courses</option>
+                                        <option value="Tally Prime (Mega Offer)">Tally Prime + 2 Free Courses</option>
+                                    </optgroup>
+                                    <optgroup label="💻 Core IT">
+                                        <option value="RS-CIT">1. RS-CIT</option>
+                                        <option value="RS-CIT-AI">2. RS-CIT-AI</option>
+                                        <option value="RCDTP">3. RCDTP (Desktop Publishing)</option>
+                                        <option value="RC-MOS">4. RC-MOS (MS Office Specialist)</option>
+                                    </optgroup>
+                                    <optgroup label="💰 Finance & Accounting">
+                                        <option value="Tally Prime">5. Tally Prime (Essential & Pro)</option>
+                                        <option value="RS-CFA">6. RS-CFA (Financial Accounting)</option>
+                                    </optgroup>
+                                    <optgroup label="🎨 Vocational & Advanced Skills">
+                                        <option value="Advance Excel / AI">7. Advance Excel / AI</option>
+                                        <option value="AI Prompt Engineering">8. AI Prompt Engineering</option>
+                                        <option value="Graphic & Web Designing">9. Graphic & Web Designing</option>
+                                        <option value="Digital Marketing">10. Digital Marketing</option>
+                                        <option value="RS-CEE">11. RS-CEE (Spoken English & PD)</option>
+                                    </optgroup>
+                                    <optgroup label="🤝 अन्य जानकारी">
+                                        <option value="Counseling Needed">काउंसलिंग / Other Help चाहिए</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" id="submitBtn" class="magnetic-btn w-full bg-gradient-to-r from-green-500 to-green-600 text-white font-bold py-5 rounded-2xl text-lg shadow-[0_10px_30px_rgba(34,197,94,0.3)] border border-white/10" style="--btn-hover-color: #15803d;">
+                                <i class="fa-brands fa-whatsapp mr-2 text-xl"></i> Submit Details & Get Info
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 3: VIVEKANAND LIBRARY -->
+        <!-- ========================================== -->
+        <section id="view-library" class="page-view relative pb-12">
+            <!-- Hero -->
+            <div class="relative overflow-hidden py-12 md:py-16 rounded-b-[40px] border-b border-brand-gold/20">
+                <div class="absolute inset-0">
+                    <!-- Professional Study hall image -->
+                    <img src="https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=1920&q=80" alt="Library Interior" class="w-full h-full object-cover opacity-30">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-transparent"></div>
+                </div>
+                <div class="container mx-auto px-4 relative z-10 text-center flex flex-col items-center">
+                    <img src="vivekanandlibrarylogo.jpeg" alt="Library Logo" class="w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-brand-gold bg-white mb-6 shadow-[0_0_40px_rgba(255,215,0,0.4)]">
+                    <h2 class="text-4xl md:text-6xl lg:text-7xl font-black mb-4 text-white">Vivekanand <span class="text-brand-gold">Library</span></h2>
+                    <p class="text-lg md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto font-light">Premium study space for focused preparation, competitive exams, and deep reading.</p>
+                </div>
+            </div>
+
+            <div class="py-16 md:py-20">
+                <div class="container mx-auto px-4 max-w-6xl">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                        <div class="glass-card p-6 md:p-8 rounded-3xl text-center border-t border-brand-gold/30">
+                            <div class="w-16 h-16 rounded-full bg-brand-gold/10 text-brand-gold flex items-center justify-center text-3xl mx-auto mb-6"><i class="fa-solid fa-volume-xmark"></i></div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Silent Zone</h3>
+                            <p class="text-gray-400 text-sm">Pin-drop silence maintained strictly for zero distraction.</p>
+                        </div>
+                        <div class="glass-card p-6 md:p-8 rounded-3xl text-center border-t border-brand-gold/30">
+                            <div class="w-16 h-16 rounded-full bg-brand-gold/10 text-brand-gold flex items-center justify-center text-3xl mx-auto mb-6"><i class="fa-solid fa-wifi"></i></div>
+                            <h3 class="text-xl font-bold mb-3 text-white">High-Speed WiFi</h3>
+                            <p class="text-gray-400 text-sm">Seamless connectivity for online classes and research.</p>
+                        </div>
+                        <div class="glass-card p-6 md:p-8 rounded-3xl text-center border-t border-brand-gold/30">
+                            <div class="w-16 h-16 rounded-full bg-brand-gold/10 text-brand-gold flex items-center justify-center text-3xl mx-auto mb-6"><i class="fa-solid fa-snowflake"></i></div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Fully AC Hall</h3>
+                            <p class="text-gray-400 text-sm">Comfortable environment regardless of outside weather.</p>
+                        </div>
+                        <div class="glass-card p-6 md:p-8 rounded-3xl text-center border-t border-brand-gold/30">
+                            <div class="w-16 h-16 rounded-full bg-brand-gold/10 text-brand-gold flex items-center justify-center text-3xl mx-auto mb-6"><i class="fa-solid fa-plug"></i></div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Personal Charging</h3>
+                            <p class="text-gray-400 text-sm">Dedicated power sockets at every individual desk.</p>
+                        </div>
+                        <div class="glass-card p-6 md:p-8 rounded-3xl text-center border-t border-brand-gold/30">
+                            <div class="w-16 h-16 rounded-full bg-brand-gold/10 text-brand-gold flex items-center justify-center text-3xl mx-auto mb-6"><i class="fa-solid fa-glass-water"></i></div>
+                            <h3 class="text-xl font-bold mb-3 text-white">RO Water</h3>
+                            <p class="text-gray-400 text-sm">Clean and chilled drinking water available 24/7.</p>
+                        </div>
+                        <div class="glass-card p-6 md:p-8 rounded-3xl text-center border-t border-brand-gold/30">
+                            <div class="w-16 h-16 rounded-full bg-brand-gold/10 text-brand-gold flex items-center justify-center text-3xl mx-auto mb-6"><i class="fa-solid fa-lock"></i></div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Safe Lockers</h3>
+                            <p class="text-gray-400 text-sm">Secure storage for your books and personal belongings.</p>
+                        </div>
+                    </div>
+
+                    <!-- Membership CTAs -->
+                    <div class="mt-16 md:mt-20 glass-panel rounded-[40px] p-8 md:p-12 text-center bg-gradient-to-b from-brand-gold/10 to-transparent relative overflow-hidden border border-brand-gold/20">
+                        <h3 class="text-3xl font-bold mb-4 text-white">Reserve Your Seat Today</h3>
+                        <p class="text-gray-400 mb-8 max-w-2xl mx-auto">Limited seats available. Join the community of focused aspirants and give your preparation the environment it deserves.</p>
+                        <a href="https://wa.me/917291000209?text=Hello%20Library%20Team,%20I%20want%20to%20know%20about%20membership%20plans." target="_blank" class="magnetic-btn inline-block bg-brand-gold text-dark px-8 md:px-10 py-4 rounded-full font-bold text-lg hover:shadow-[0_0_30px_rgba(255,215,0,0.5)]" style="--btn-hover-color: #fff;">
+                            Inquire Membership Plans
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 4: ANJALI BEAUTY ACADEMY -->
+        <!-- ========================================== -->
+        <section id="view-beauty" class="page-view relative pb-12">
+            <!-- Hero -->
+            <div class="relative overflow-hidden py-12 md:py-16 rounded-b-[40px] border-b border-brand-pink/20">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=80" alt="Beauty Salon" class="w-full h-full object-cover opacity-30">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-transparent"></div>
+                </div>
+                <div class="container mx-auto px-4 relative z-10 text-center flex flex-col items-center">
+                    <img src="anjalythebeautyacademylogo.jpeg" alt="Beauty Logo" class="w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-brand-pink bg-white mb-6 shadow-[0_0_40px_rgba(236,72,153,0.4)]">
+                    <h2 class="text-4xl md:text-6xl lg:text-7xl font-black mb-4 text-white">Anjali <span class="text-brand-pink">The Beauty Academy</span></h2>
+                    <p class="text-lg md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto font-light">Transforming passion into profession. Learn advanced makeup, hair, and skin care.</p>
+                </div>
+            </div>
+
+            <div class="py-16 md:py-20">
+                <div class="container mx-auto px-4 max-w-6xl">
+                    <!-- Services Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 md:mb-20">
+                        <div class="glass-card rounded-3xl overflow-hidden group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=600&q=80" alt="Makeup" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                                <h4 class="absolute bottom-4 left-4 text-xl font-bold text-white">Bridal Makeup</h4>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-3xl overflow-hidden group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=80" alt="Hair" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                                <h4 class="absolute bottom-4 left-4 text-xl font-bold text-white">Hair Styling</h4>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-3xl overflow-hidden group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" alt="Skin" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                                <h4 class="absolute bottom-4 left-4 text-xl font-bold text-white">Skin Care</h4>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-3xl overflow-hidden group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=600&q=80" alt="Pro" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                                <h4 class="absolute bottom-4 left-4 text-xl font-bold text-white">Pro Beautician</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certification & Placement -->
+                    <div class="glass-panel rounded-[40px] p-8 md:p-14 border border-brand-pink/30 flex flex-col md:flex-row items-center gap-10">
+                        <div class="w-full md:w-1/2">
+                            <h3 class="text-3xl md:text-4xl font-bold mb-6 text-white">Certified Beauty Professional Course</h3>
+                            <p class="text-gray-400 mb-6 leading-relaxed">Our flagship course covers everything from basic grooming to advanced bridal HD makeup. Gain hands-on experience with premium makeup products in our luxury studio setting.</p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center text-gray-300"><i class="fa-solid fa-check text-brand-pink mr-3"></i> 100% Practical Training</li>
+                                <li class="flex items-center text-gray-300"><i class="fa-solid fa-check text-brand-pink mr-3"></i> Premium Products Used</li>
+                                <li class="flex items-center text-gray-300"><i class="fa-solid fa-check text-brand-pink mr-3"></i> Placement Assistance</li>
+                                <li class="flex items-center text-gray-300"><i class="fa-solid fa-check text-brand-pink mr-3"></i> Government Valid Certificate</li>
+                            </ul>
+                            <a href="https://wa.me/917291000209?text=Hello%20Anjali%20Academy,%20I%20want%20to%20enroll%20in%20beautician%20course." target="_blank" class="magnetic-btn inline-block bg-gradient-to-r from-brand-pink to-purple-600 text-white px-8 py-3 rounded-full font-bold shadow-[0_5px_20px_rgba(236,72,153,0.4)]" style="--btn-hover-color: #d946ef;">
+                                Book Free Demo
+                            </a>
+                        </div>
+                        <div class="w-full md:w-1/2 relative">
+                            <div class="absolute inset-0 bg-brand-pink blur-[80px] opacity-20 rounded-full"></div>
+                            <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80" alt="Certification" class="relative z-10 rounded-3xl shadow-2xl border border-white/10">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- COMMON FOOTER & CONTACT (GLOBAL) -->
+    <!-- ========================================== -->
+    <footer id="contact" class="bg-darker border-t border-white/5 pt-16 md:pt-20 pb-10 relative overflow-hidden">
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-brand-orange/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-4 max-w-7xl relative z-10">
+            <!-- Contact & Map Section -->
+            <div class="glass-panel rounded-[40px] p-2 md:p-4 mb-16 flex flex-col lg:flex-row border border-white/10 shadow-2xl">
+                <!-- Info -->
+                <div class="w-full lg:w-1/3 p-6 md:p-8 lg:p-12">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-8 text-white">Visit Headquarters</h3>
+                    
+                    <div class="flex items-start gap-4 mb-8 group cursor-hover">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-brand-orange text-xl group-hover:bg-brand-orange group-hover:text-white transition-colors shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold mb-1">Location</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">भाणु भाई की दुकान के ऊपर, <br>सब्जी मंडी, पुष्कर</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 mb-8 group cursor-hover">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-blue-500 text-xl group-hover:bg-blue-500 group-hover:text-white transition-colors shrink-0">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold mb-1">Call Us</h4>
+                            <a href="tel:7291000209" class="text-gray-400 text-sm hover:text-white transition">+91 7291000209</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 mb-10 group cursor-hover">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-green-500 text-xl group-hover:bg-green-500 group-hover:text-white transition-colors shrink-0">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold mb-1">WhatsApp</h4>
+                            <a href="https://wa.me/917291000209" target="_blank" class="text-gray-400 text-sm hover:text-white transition">+91 7291000209</a>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <a href="https://www.google.com/maps?sca_esv=098232ac1bf007a5&output=search&q=rahul+academy+computer+centre+pushkar" target="_blank" class="magnetic-btn bg-white/10 hover:bg-white/20 text-white text-sm font-semibold py-3 px-6 rounded-full transition cursor-hover" style="--btn-hover-color: #3b82f6;">
+                            Get Directions
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Map -->
+                <div class="w-full lg:w-2/3 h-[300px] md:h-[400px] lg:h-auto rounded-[32px] overflow-hidden">
+                    <iframe src="https://www.google.com/maps?sca_esv=098232ac1bf007a5&output=embed&q=rahul+academy+computer+centre+pushkar" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="grayscale invert contrast-125 opacity-80 hover:opacity-100 hover:grayscale-0 hover:invert-0 transition-all duration-700"></iframe>
+                </div>
+            </div>
+
+            <!-- Footer Links & Logos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12 border-b border-white/10 pb-12">
+                <!-- Group Info -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="rahulacademylogo.jpeg" alt="Academy" class="w-12 h-12 rounded-full border border-white/20">
+                        <img src="vivekanandlibrarylogo.jpeg" alt="Library" class="w-12 h-12 rounded-full border border-white/20">
+                        <img src="anjalythebeautyacademylogo.jpeg" alt="Beauty" class="w-12 h-12 rounded-full border border-white/20">
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Rahul Group Pushkar</h3>
+                    <p class="text-gray-400 max-w-sm mb-8 leading-relaxed">Your complete destination for education, technology, silent learning environments, and professional beauty artistry.</p>
+                    
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/rahul_academy_pushkar/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gradient-to-tr hover:from-orange-500 hover:to-pink-500 transition-all cursor-hover text-gray-400 hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/rahulacademypushkar/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-600 transition-all cursor-hover text-gray-400 hover:text-white"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/vivekanand_library_pushkar/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-yellow-500 transition-all cursor-hover text-gray-400 hover:text-white"><i class="fa-solid fa-book"></i></a>
+                        <a href="https://www.instagram.com/anjali_the_beauty_academy/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-pink-500 transition-all cursor-hover text-gray-400 hover:text-white"><i class="fa-solid fa-spa"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6">Quick Navigation</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#home" class="text-gray-400 hover:text-brand-orange transition cursor-hover">Home</a></li>
+                        <li><a href="#academy" class="text-gray-400 hover:text-brand-orange transition cursor-hover">Rahul Academy</a></li>
+                        <li><a href="#library" class="text-gray-400 hover:text-brand-orange transition cursor-hover">Vivekanand Library</a></li>
+                        <li><a href="#beauty" class="text-gray-400 hover:text-brand-orange transition cursor-hover">Anjali Beauty Academy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6">Legal</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition cursor-hover">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition cursor-hover">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition cursor-hover">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center text-gray-500 text-sm">
+                <p>&copy; 2026 Rahul Group Pushkar. All Rights Reserved. Designed for Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Global Buttons -->
+    <a href="https://wa.me/917291000209" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(34,197,94,0.4)] z-50 hover:scale-110 hover:rotate-12 transition-transform duration-300 cursor-hover">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a href="tel:7291000209" class="fixed bottom-6 left-6 h-14 bg-blue-600 text-white rounded-full flex items-center px-6 gap-3 shadow-[0_0_20px_rgba(37,99,235,0.4)] z-50 hover:scale-105 transition-transform duration-300 cursor-hover">
+        <i class="fa-solid fa-phone animate-pulse"></i>
+        <span class="font-bold hidden sm:block">+91 7291000209</span>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    
+    <script>
+        // --- 1. Custom Cursor ---
+        const cursor = document.querySelector('.cursor');
+        const hoverElements = document.querySelectorAll('.cursor-hover, a, button, input, select');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+        });
+
+        // --- 2. Lenis Smooth Scroll Setup ---
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // --- 3. Single Page Application (SPA) Routing ---
+        const views = document.querySelectorAll('.page-view');
+        
+        function navigate() {
+            let hash = window.location.hash || '#home';
+            let targetId = 'view-' + hash.substring(1);
+            
+            // Default to home if route not found
+            if(!document.getElementById(targetId)) {
+                targetId = 'view-home';
+                hash = '#home';
+            }
+
+            // Hide all views
+            views.forEach(v => {
+                v.classList.remove('active');
+                gsap.set(v, { opacity: 0 });
+            });
+
+            // Show target view
+            const targetView = document.getElementById(targetId);
+            targetView.classList.add('active');
+            
+            // Scroll to top instantly using Lenis to prevent offset bugs
+            if (typeof lenis !== 'undefined') {
+                lenis.scrollTo(0, { immediate: true });
+            } else {
+                window.scrollTo(0,0);
+            }
+            
+            // Animate in
+            gsap.to(targetView, { opacity: 1, duration: 0.8, ease: "power2.out" });
+            
+            // Specific page animations
+            initPageAnimations();
+        }
+
+        window.addEventListener('hashchange', navigate);
+
+        // --- 4. Loader & Initial Animations ---
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            
+            tl.to('.progress', { width: '100%', duration: 1.5, ease: "power2.inOut" })
+              .to('.loader-text', { opacity: 1, duration: 0.5 }, "-=1")
+              .to('#loader', { yPercent: -100, duration: 1, ease: "power4.inOut" })
+              .add(() => { navigate(); }, "-=0.5")
+              .fromTo('#navbar', { y: -100, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out", clearProps: "all" }, "-=0.5");
+        });
+
+        function initPageAnimations() {
+            // Hero texts reveal
+            gsap.fromTo('.gs-reveal', 
+                { y: 50, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: "power3.out", clearProps: "all" }
+            );
+            
+            // Stagger items
+            gsap.fromTo('.gs-stagger > *',
+                { y: 100, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: "power3.out", delay: 0.4, clearProps: "all" }
+            );
+        }
+
+        // --- 5. Form Select Logic ---
+        function inquireCourse(courseName) {
+            const courseSelect = document.getElementById('course');
+            if(courseSelect) {
+                let exists = false;
+                for (let i = 0; i < courseSelect.options.length; i++) {
+                    if (courseSelect.options[i].value === courseName) {
+                        exists = true;
+                        courseSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+                if(!exists) {
+                    const opt = document.createElement('option');
+                    opt.value = courseName;
+                    opt.innerHTML = courseName;
+                    courseSelect.appendChild(opt);
+                    courseSelect.value = courseName;
+                }
+            }
+            // Navigate to Academy section if not already there, then scroll to form
+            window.location.hash = '#academy';
+            setTimeout(() => {
+                document.getElementById('admission-form-section').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        // --- 6. Form Submit (Email + WhatsApp) ---
+        function submitForm(event) {
+            event.preventDefault(); 
+            
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Processing...'; 
+            btn.disabled = true;
+
+            const name = document.getElementById('name').value;
+            const mobile = document.getElementById('mobile').value;
+            const address = document.getElementById('address').value;
+            const course = document.getElementById('course').value;
+            
+            // EMAIL FORMSUBMIT LOGIC 
+            // IMPORTANT: Replace the email ID below with your actual email ID where you want to receive details.
+            const userEmail = "rahulacademy7773@gmail.com"; 
+            
+            fetch(`https://formsubmit.co/ajax/${userEmail}`, {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    "Name": name,
+                    "Mobile": mobile,
+                    "Address / Location": address,
+                    "Selected Course / Query": course,
+                    "_subject": "🔥 New Admission Inquiry - Rahul Group"
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                redirectWhatsApp(name, mobile, address, course);
+                document.getElementById('admissionForm').reset();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            })
+            .catch(error => {
+                // Even if email fails (due to adblocker etc), still send them to WhatsApp
+                console.error('Error sending email:', error);
+                redirectWhatsApp(name, mobile, address, course);
+                document.getElementById('admissionForm').reset();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+
+        function redirectWhatsApp(name, mobile, address, course) {
+            const whatsappNumber = "917291000209";
+            const message = `*New Admission Inquiry (Rahul Group)* %0A%0A👤 *Name:* ${name} %0A📱 *Mobile:* ${mobile} %0A📍 *Location:* ${address} %0A💻 *Course/Query:* ${course} %0A%0A_Sent via Premium Website_`;
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
